@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>개인정보처리방침 — 지구</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0E1A;
+      --surface: #111827;
+      --border: #1e2a3a;
+      --accent: #00C896;
+      --accent-dim: rgba(0, 200, 150, 0.12);
+      --text-primary: #e8edf5;
+      --text-secondary: #7a8fa6;
+      --text-muted: #4a5a6a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* 배경 장식 */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,200,150,0.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 14, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00C896, #00a07a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0A0E1A;
+    }
+
+    .header-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .header-sub {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 60px 40px 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      margin-bottom: 60px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(0,200,150,0.2);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .effective-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .effective-date::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      padding-left: 16px;
+      border-left: 3px solid var(--accent);
+      letter-spacing: -0.3px;
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.9;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--accent);
+      opacity: 0.7;
+    }
+
+    .card p {
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    .highlight-box {
+      background: var(--accent-dim);
+      border: 1px solid rgba(0,200,150,0.2);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .highlight-box p {
+      color: rgba(0,200,150,0.9);
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 8px 0;
+      padding-left: 20px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.7;
+    }
+
+    ul li:last-child { border-bottom: none; }
+
+    ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    .contact-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .contact-block h3 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .contact-block p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 24px;
+      border-radius: 100px;
+      border: 1px solid rgba(0,200,150,0.3);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .contact-email:hover {
+      background: rgba(0,200,150,0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 16px 20px; }
+      main { padding: 40px 20px 80px; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">지</div>
+  <div class="header-title">지구</div>
+  <div class="header-sub">PRIVACY POLICY</div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="badge">개인정보처리방침</div>
+    <h1>지구는 당신의<br>프라이버시를 지킵니다</h1>
+    <p class="hero-desc">
+      지구(持久)는 사용자의 개인정보를 소중히 여기며, 최소한의 정보만 수집합니다.<br>
+      본 방침은 앱을 통해 수집되는 정보와 그 처리 방식을 안내합니다.
+    </p>
+    <div class="effective-date">시행일: 2026년 4월 1일</div>
+  </div>
+
+  <section>
+    <h2>1. 수집하는 개인정보</h2>
+    <div class="highlight-box">
+      <p>🔒 지구는 익명 이메일 로그인만 지원합니다. 카카오, 네이버 등 소셜 로그인은 사용하지 않습니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">이메일 주소</div>
+      <p>회원가입 및 로그인 인증에 사용됩니다. 마케팅 목적으로 사용되지 않습니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">훈련 기록</div>
+      <p>Stop-Start 훈련 세션 완료 기록, 주차별 진행 상황이 저장됩니다. 해당 데이터는 사용자 본인의 계정에만 연결됩니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">구독 정보</div>
+      <p>인앱 결제 구독 상태가 RevenueCat을 통해 처리됩니다. 결제 정보(카드번호 등)는 Apple이 처리하며 당사는 보관하지 않습니다.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 개인정보 수집 목적</h2>
+    <ul>
+      <li>회원 식별 및 로그인 서비스 제공</li>
+      <li>훈련 진행 상황 저장 및 주차별 콘텐츠 제공</li>
+      <li>인앱 구독 구매 및 프리미엄 기능 제공</li>
+      <li>앱 서비스 개선을 위한 익명 통계 분석</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. 개인정보 보유 및 이용 기간</h2>
+    <p>
+      수집된 개인정보는 서비스 이용 기간 동안 보관되며, 회원 탈퇴 시 즉시 삭제됩니다.
+      관련 법령에 따라 일정 기간 보관이 필요한 경우 해당 기간 동안 안전하게 보관 후 삭제합니다.
+    </p>
+  </section>
+
+  <section>
+    <h2>4. 제3자 제공</h2>
+    <p>수집된 개인정보는 원칙적으로 제3자에게 제공되지 않습니다. 다만 서비스 운영을 위해 아래 서비스를 이용합니다:</p>
+    <div class="card">
+      <div class="card-title">Firebase (Google)</div>
+      <p>로그인 인증(Firebase Auth) 및 데이터 저장(Firestore)에 사용됩니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">RevenueCat</div>
+      <p>인앱 구독 결제 처리 및 구독 상태 관리에 사용됩니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Apple App Store</div>
+      <p>인앱 결제는 Apple의 결제 시스템을 통해 처리되며, Apple의 개인정보처리방침이 적용됩니다.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. 사용자의 권리</h2>
+    <ul>
+      <li>개인정보 열람 및 수정 요청</li>
+      <li>개인정보 삭제(회원탈퇴) 요청</li>
+      <li>개인정보 처리 정지 요청</li>
+      <li>개인정보 이동권 요청</li>
+    </ul>
+    <p style="margin-top: 16px;">위 권리 행사는 아래 이메일로 요청하실 수 있으며, 10일 이내 처리됩니다.</p>
+  </section>
+
+  <section>
+    <h2>6. 개인정보 보안</h2>
+    <p>
+      지구는 사용자의 개인정보를 보호하기 위해 Firebase의 보안 인프라를 활용하며,
+      데이터는 암호화되어 전송 및 저장됩니다. 불필요한 정보는 수집하지 않으며,
+      수집된 정보는 최소한의 인원만 접근할 수 있습니다.
+    </p>
+  </section>
+
+  <section>
+    <h2>7. 아동 개인정보 보호</h2>
+    <p>
+      지구는 만 14세 미만 아동을 대상으로 하지 않습니다.
+      만 14세 미만 아동의 개인정보는 의도적으로 수집하지 않으며,
+      해당 사실이 확인될 경우 즉시 삭제 조치합니다.
+    </p>
+  </section>
+
+  <section>
+    <h2>8. 개인정보처리방침 변경</h2>
+    <p>
+      본 방침은 법령 또는 서비스 변경에 따라 업데이트될 수 있습니다.
+      변경 시 앱 내 공지 또는 이메일을 통해 사전 안내드립니다.
+    </p>
+  </section>
+
+  <section>
+    <h2>9. 문의</h2>
+    <div class="contact-block">
+      <h3>개인정보 관련 문의</h3>
+      <p>개인정보 처리에 관한 문의, 불만, 조언은 아래 이메일로 연락해 주세요.<br>최대한 빠르게 답변드리겠습니다.</p>
+      <a href="mailto:mrparksit@gmail.com" class="contact-email">mrparksit@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 박씨네IT — 지구(持久) · 본 방침은 대한민국 법령에 따라 작성되었습니다.</p>
+</footer>
+
+</body>
+</html>
